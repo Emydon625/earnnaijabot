@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Telegram Mini App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 class="title">💰 EarnNaija</h1>
+
+  <div class="card">
+    <h2 id="balance">Loading balance...</h2>
+    <p class="sub">Earn coins by claiming rewards & referrals</p>
+  </div>
+
+  <div class="actions">
+
+    <button class="btn primary" onclick="showMessage()">
+      🎁 Claim Reward
+    </button>
+
+    <button class="btn" onclick="getReferralLink()">
+      🔗 Get Referral Link
+    </button>
+
+    <button class="btn danger" onclick="requestWithdraw()">
+      💸 Request Withdrawal
+    </button>
+
+  </div>
+
+</div>
+
+<!-- Telegram WebApp -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- ADS SCRIPT -->
+<script src="https://pl29524661.effectivecpmnetwork.com/19/9b/47/199b4799cdfd05105211dd7c737f1414.js"></script>
+
+<!-- Your App Script -->
+<script src="script.js"></script>
+
+</body>
+</html>

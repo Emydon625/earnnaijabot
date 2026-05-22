@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+
+  <style>
+    body{
+      background:#0f172a;
+      color:white;
+      font-family:Arial;
+      padding:20px;
+      margin:0;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:15px;
+      margin-bottom:15px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      border-radius:8px;
+      margin-top:10px;
+      margin-right:10px;
+      cursor:pointer;
+      color:white;
+      font-size:14px;
+    }
+
+    .approve{
+      background:#22c55e;
+    }
+
+    .reject{
+      background:#ef4444;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💼 EarnNaija Admin Dashboard</h1>
+
+<div id="withdrawals"></div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA_c_m5_k6n2YiIIAXTaautPAyxkgJAME0",
+  authDomain: "earnnaija-app.firebaseapp.com",
+  projectId: "earnnaija-app",
+  storageBucket: "earnnaija-app.firebasestorage.app",
+  messagingSenderId: "902387830418",
+  appId: "1:902387830418:web:2896f71b559e8fd546a04b",
+  measurementId: "G-QB08FGNV14"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+const withdrawalsDiv = document.getElementById("withdrawals");
+
+// LOAD WITHDRAWALS
+db.collection("withdrawals").onSnapshot(snapshot => {
+
+  withdrawalsDiv.innerHTML = "";
+
+  snapshot.forEach(doc => {
+
+    let data = doc.data();
+
+    withdrawalsDiv.innerHTML += `
+      <div class="card">
+
+        <h3>User ID: ${data.userId}</h3>
+
+        <p>Amount: ${data.amount} coins</p>
+
+        <p>Status: ${data.status}</p>
+
+        <button class="approve"
+          onclick="approveWithdraw('${doc.id}')">
+          ✅ Approve
+        </button>
+
+        <button class="reject"
+          onclick="rejectWithdraw('${doc.id}')">
+          ❌ Reject
+        </button>
+
+      </div>
+    `;
+  });
+});
+
+// APPROVE WITHDRAWAL
+function approveWithdraw(id){
+
+  db.collection("withdrawals").doc(id).update({
+    status: "approved"
+  });
+
+  alert("Withdrawal approved!");
+}
+
+// REJECT WITHDRAWAL
+function rejectWithdraw(id){
+
+  db.collection("withdrawals").doc(id).update({
+    status: "rejected"
+  });
+
+  alert("Withdrawal rejected!");
+}
+
+</script>
+
+</body>
+</html>
